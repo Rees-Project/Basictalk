@@ -1,0 +1,9 @@
+data/
+.venv/
+dist/
+build/
+__pycache__/
+*.pyc
+.env
+.claude/settings.local.json
+.claude/worktrees/
