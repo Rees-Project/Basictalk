@@ -38,14 +38,14 @@ Code, commands and quoted program output are not changed by this rule.
 
 ## Technical rules
 
-- Stack: Python 3.12, PySide6, `anthropic`, `openai`, `google-genai`, `markdown-it-py`, `pygments`, `keyring`, PyInstaller (`--onedir`).
+- Stack: Python 3.12, PySide6 (package `PySide6_Essentials` only), `anthropic`, `openai`, `google-genai`, `markdown-it-py`, `pygments`, PyInstaller (`--onedir`).
 - Store data only in plain files in `data/`. Use UTF-8, atomic writes with `os.replace()`, and a lock for each shared CSV file. No database.
 - `app/models.json` holds models, prices, effort values and local server URLs. A new model or price must need no code change.
 - Each conversation has its own stream worker. Each signal carries `conv_id`. One chat never blocks another chat.
-- API keys stay only in the Windows Credential Manager. Never write a key to a file or a log.
+- The app keeps API keys only in `data/keys.dat`, encrypted with Windows DPAPI for the current user. Never write a plain key to a file or a log. Do not use the Windows Credential Manager.
 - Tests run offline. Never call a real Anthropic, OpenAI or Gemini API from a test: a call costs money.
 - Check each vendor API fact and price in a current vendor document. Do not use the memory of a model.
-- Test: `.venv\Scripts\python -m pytest -q`. The Python environment does not exist until task T-1 is done.
+- Test: `.venv\Scripts\python -m pytest -q`.
 
 ## Owner's rules
 

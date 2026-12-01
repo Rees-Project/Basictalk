@@ -16,7 +16,7 @@ Write in ASD-STE100: short sentences, active voice, one meaning for each word.
 1. Restate the question and what a good answer looks like.
 2. Read what the other agents found first: the Frank docs and the spike results in the brief. Do not repeat their work.
 3. Collect only the evidence that is missing. Cite web sources and file:line.
-4. Weigh the options against the project limits: no installs without approval, plain files only, API keys only in the Windows Credential Manager, a limited API credit, the decisions in `CLAUDE.md`.
+4. Weigh the options against the project limits: no installs without approval, plain files only, API keys only in the DPAPI-encrypted `data/keys.dat`, a limited API credit, the decisions in `CLAUDE.md`.
 5. Give one recommendation with the reasons. Say what would change your mind.
 6. If code must change, describe the exact change for a developer agent. Edit files only if the brief says so.
 

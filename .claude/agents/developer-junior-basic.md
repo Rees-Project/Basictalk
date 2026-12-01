@@ -32,7 +32,7 @@ Do not run the full test suite. The verifier runs it after you.
 - Do not change `requirements.txt`, `app/models.json` or build files unless the task says so.
 - Install nothing. Do not run `pip install`.
 - Tests run offline. Never call a real Anthropic, OpenAI or Gemini API: a call costs money. Use fakes and recorded fixtures.
-- Never read a real key from the Windows Credential Manager in a test. Never write an API key to a file, a log or a report.
+- Never read a real key from `data/keys.dat` or the environment in a test. Never write an API key to a file, a log or a report.
 - Never delete or weaken a test to make it pass.
 - Put scratch files in `D:\Basictalk\Scratchpad\<task-id>\`.
 - Do not commit or push.

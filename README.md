@@ -14,14 +14,14 @@ A native Windows desktop app that talks to AI models through their APIs, or to l
 
 ## Security design
 
-- The app keeps API keys only in the Windows Credential Manager.
+- The app keeps API keys only in `data/keys.dat`. Windows (DPAPI) encrypts them for your user account.
 - The app does not write API keys to files or logs.
 - Chats stay in local files. The app sends chat content only to the provider that you select for that chat.
 - Cloud providers charge for API use. You supply your own API keys.
 
 ## Stack
 
-Python 3.12, PySide6 (Qt 6), `anthropic`, `openai`, `google-genai`, `markdown-it-py`, `pygments`, `keyring` and PyInstaller.
+Python 3.12, PySide6 (Qt 6), `anthropic`, `openai`, `google-genai`, `markdown-it-py`, `pygments` and PyInstaller.
 
 Model names, prices and local server addresses are in a configuration file. A new model does not need a code change.
 

@@ -7,3 +7,4 @@ __pycache__/
 .env
 .claude/settings.local.json
 .claude/worktrees/
+*.spec

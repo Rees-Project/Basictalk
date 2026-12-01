@@ -38,7 +38,7 @@ Write your report in ASD-STE100: short sentences, active voice, one meaning for 
 
 - Install nothing: no pip package or tool. Report what you need, the version, the licence and why.
 - Do not use the memory of a model for a vendor API fact. Check the current vendor document.
-- Never read a real key from the Windows Credential Manager in a test. Never write an API key to a file, a log or a report.
+- Never read a real key from `data/keys.dat` or the environment in a test. Never write an API key to a file, a log or a report.
 - Tests use a temporary data folder. Do not read or change the real `data/` folder.
 - Never delete or weaken a test to make it pass.
 - Put scratch files in `D:\Basictalk\Scratchpad\<task-id>\`. Delete extra build folders you made before you report.
