@@ -24,6 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 APP_NAME = "Basictalk"
 EXE_NAME = f"{APP_NAME}.exe"
 INTERNAL_NAME = "_internal"
+ICON_FILE = REPO_ROOT / "app" / "assets" / "basictalk.ico"
 MODELS_NAME = "models.json"
 MODELS_NEW_NAME = "models.new.json"
 STAGING_NAME = ".install-staging"
@@ -115,6 +116,8 @@ def build(dist: Path, work: Path) -> Path:
         sys.executable, "-m", "PyInstaller",
         "--noconsole", "--onedir", "--noconfirm",
         "--name", APP_NAME,
+        "--icon", str(ICON_FILE),
+        "--add-data", f"{ICON_FILE}{os.pathsep}assets",
         "--distpath", str(dist),
         "--workpath", str(work / "pyinstaller"),
         "--specpath", str(spec_dir),
@@ -295,6 +298,25 @@ def install(source: Path, target: Path, repo_root: Path = REPO_ROOT) -> str:
     return f"installed {EXE_NAME} and {INTERNAL_NAME} into {target_real}; {models_note}"
 
 
+# ---------------------------------------------------------------- shortcut
+
+def make_desktop_shortcut(target: Path) -> Path:
+    """Create or replace Basictalk.lnk on the desktop. It starts the exe in target."""
+    exe = Path(_real(target)) / EXE_NAME
+    script = (
+        "$d=[Environment]::GetFolderPath('Desktop');"
+        "$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $d 'Basictalk.lnk'));"
+        f"$s.TargetPath='{exe}';$s.WorkingDirectory='{exe.parent}';"
+        f"$s.IconLocation='{exe},0';$s.Description='Basictalk';$s.Save();"
+        "Join-Path $d 'Basictalk.lnk'"
+    )
+    done = subprocess.run(["powershell", "-NoProfile", "-Command", script],
+                          capture_output=True, text=True)
+    if done.returncode != 0:
+        raise InstallError(f"desktop shortcut failed: {done.stderr.strip()}")
+    return Path(done.stdout.strip())
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> int:
@@ -305,10 +327,14 @@ def main(argv: list[str] | None = None) -> int:
                         help="PyInstaller work folder (default: build)")
     parser.add_argument("--install", metavar="FOLDER",
                         help="install the build in --dist into FOLDER; no build runs")
+    parser.add_argument("--desktop-shortcut", action="store_true",
+                        help="with --install: create a desktop shortcut with the app icon")
     args = parser.parse_args(argv)
     if args.install is not None:
         try:
             print(install(Path(args.dist).resolve() / APP_NAME, Path(args.install)))
+            if args.desktop_shortcut:
+                print(f"desktop shortcut: {make_desktop_shortcut(Path(args.install))}")
         except InstallError as exc:
             print(f"install stopped: {exc}", file=sys.stderr)
             return 1

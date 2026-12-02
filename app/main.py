@@ -9,7 +9,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPalette, QPixmap
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from app.core.paths import data_dir, models_file
+from app.core.paths import data_dir, icon_file, models_file
 from app.core.registry import RegistryError, load_registry
 from app.ui import theme
 from app.ui.local_models import probe_runs
@@ -35,6 +35,10 @@ def apply_theme(app: QApplication) -> None:
 
 
 def app_icon() -> QIcon:
+    """Return the Basictalk icon from the .ico file. Draw a plain "B" if the file is missing."""
+    icon = QIcon(str(icon_file()))
+    if not icon.isNull():
+        return icon
     pixmap = QPixmap(64, 64)
     pixmap.fill(Qt.GlobalColor.transparent)
     painter = QPainter(pixmap)
@@ -108,7 +112,17 @@ def finish(window: MainWindow) -> None:
     window.jobs.close()
 
 
+def set_app_id() -> None:
+    """Give Windows an own app ID, so the taskbar shows the Basictalk icon and not Python's."""
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Basictalk.App")
+    except (AttributeError, OSError):
+        pass
+
+
 def main() -> int:
+    set_app_id()
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     return leave(run(app))

@@ -34,3 +34,11 @@ def models_file() -> Path:
 def data_dir() -> Path:
     """Return the path of the data folder for this run mode. Does not create it."""
     return base_dir() / "data"
+
+
+def icon_file() -> Path:
+    """Return the path of the app icon. A frozen build keeps it in the bundle folder."""
+    if is_frozen():
+        bundle = Path(getattr(sys, "_MEIPASS", base_dir()))
+        return bundle / "assets" / "basictalk.ico"
+    return _APP_DIR / "assets" / "basictalk.ico"
